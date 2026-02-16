@@ -1,0 +1,1 @@
+This a list of specific oddities which we've tripped over a lot, and which could cause problems in future development, most of which arise from the slight disjunct between how our components work and the Bloomreach model, which developed through our pre-existing back end code base before switching to this model.
