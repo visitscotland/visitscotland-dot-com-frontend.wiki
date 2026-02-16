@@ -1,0 +1,11 @@
+The Bloomreach CMS makes each of its pages available for consumption headlessly via the Delivery API (or resource API). Examples of the API output are listed below, also demonstrating how the URLs for a given page or language of a page are constructed.
+
+* https://www.visitscotland.com/resourceapi
+* https://www.visitscotland.com/es-es/resourceapi
+* https://www.visitscotland.com/fr-fr/resourceapi/places-to-go/edinburgh
+
+As is immediately obvious opening them, it returns an enormous amount of data which is quite unwieldy. At the very least it is recommended using some kind of json pretty printer extension if your browser doesn't have one built in, but generally we should only refer directly to the api when necessarily to try and figure out where some data is being returned.
+
+Some amount of processing of the API is handled by the Bloomreach SDK, which we construct via [this BrPage component in app.vue](https://github.com/visitscotland/visitscotland-dot-com-frontend/blob/956dd554df7eef78fd07310e6bf529c27503359c/app.vue#L10). Further down the component we construct that configuration object including a number of values from the environment, and an API endpoint built out of the path the user is viewing. When that retrieves the API response it splits it into 3 main pieces and handles the relevant values to the VsBrMenu, VsBrMain and VsBrFooter components, which then decide how that content should be rendered.
+
+Generally that works well for our needs, but it does make a few unhelpful assumptions based on our data structurer. In particular, certain values related to page configuration including the label map, which contains all our translated labels, are included in the Main object but not the Menu or Footer. To handle that we have a central repository in the [ConfigStore](https://github.com/visitscotland/visitscotland-dot-com-frontend/blob/main/stores/configStore.ts) which we populate out with values about the page within VsBrMain.vue, and which can then be referenced from any component. This also saves us providing and injecting those values all the way down to each subcomponent of Main.
