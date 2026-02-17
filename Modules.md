@@ -1,0 +1,3 @@
+For historical reasons, we follow a slightly non-standard model for modules coming from the CMS. Rather than them being attached to vue files with the `mapping` object in app.vue, we receive them all as a large array called `pageItems` which is available within the Main component. To propagate that out to a series of actual on screen modules we pass them all to the page template (most commonly VsBrGeneral.vue), and then as well as templating page intros and other static modules, that template incorporates the Module Builder helper.
+
+Any new module which is created for the site should be added to the Module Builder, which then iterates over the full set of modules and hands appropriate information about each of them to the actual component templates.
