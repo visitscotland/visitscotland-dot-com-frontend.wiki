@@ -1,6 +1,7 @@
 * [[Home]]
 * **General concepts**
   * [[The Resource API]]
+  * [[File Structure]]
   * [[Server Side Rendering]]
   * [[Modules]]
 * **[[Gotchas]]**
