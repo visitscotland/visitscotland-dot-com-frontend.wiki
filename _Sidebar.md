@@ -6,3 +6,4 @@
 * **[[Gotchas]]**
   * [[Links]]
   * [[Images]]
+  * [[Cookies]]
