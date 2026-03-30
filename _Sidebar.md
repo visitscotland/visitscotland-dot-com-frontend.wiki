@@ -10,3 +10,5 @@
   * [[Cookies]]
 * **Plugins**
   * [[mitt.client custom event emitter | mitt.client]]
+* **Composables**
+  * [[useEmitter]]
