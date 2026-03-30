@@ -8,3 +8,5 @@
   * [[Links]]
   * [[Images]]
   * [[Cookies]]
+* **Plugins**
+  * [[mitt.client custom event emitter | mitt.client]]
