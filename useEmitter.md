@@ -2,7 +2,7 @@ The `useEmitter` composable provides a layer of abstraction on top of the [`mitt
 
 ## Advantages
 
-According to copilot.
+According to copilot…
 
 ### 1. Cleaner, more readable code
 
@@ -74,7 +74,7 @@ That’s a tedious, error‑prone refactor.
 
 If all components use:
 
-'''ts
+```ts
 const emitter = useEmitter();
 emitter.emit('item-saved', payload);
 ```
