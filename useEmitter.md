@@ -1,8 +1,10 @@
 The `useEmitter` composable provides a layer of abstraction on top of the [`mitt.client` plugin](https://github.com/visitscotland/visitscotland-dot-com-frontend/wiki/mitt.client).
 
-Here according to copilot, are the advantages:
+## Advantages
 
-## 1. Cleaner, more readable code
+According to copilot.
+
+### 1. Cleaner, more readable code
 
 Instead of writing:
 ```ts
@@ -14,16 +16,16 @@ const emitter = useEmitter();
 ```
 This keeps components and composables tidy and reduces boilerplate.
 
-## 2. Centralized access to the global event bus
+### 2. Centralized access to the global event bus
 
 `useEmitter()` gives you a single, consistent way to access the shared mitt instance across your entire app.
 This avoids repeating logic and ensures every part of the app uses the same event bus.
 
-## 3. Easier refactoring and maintenance
+### 3. Easier refactoring and maintenance
 
 If you ever change how the emitter is provided (e.g., namespacing, logging, wrapping, or replacing mitt), you only update the composable — not every component that uses it.
 
-## 4. Works naturally with Nuxt’s auto‑imports
+### 4. Works naturally with Nuxt’s auto‑imports
 
 Nuxt automatically imports composables from /composables, so you can use:
 ```ts
@@ -31,7 +33,7 @@ const emitter = useEmitter();
 ```
 without any import statements, keeping your codebase clean and consistent.
 
-5. Encourages a clear event‑driven architecture
+### 5. Encourages a clear event‑driven architecture
 
 By giving developers a simple, explicit API for emitting and listening, useEmitter() helps reinforce a predictable pattern for cross‑component communication.
 
