@@ -1,4 +1,4 @@
-The `useEmitter` composable provides a layer of abstraction on top of the [`mitt.client` plugin](https://github.com/visitscotland/visitscotland-dot-com-frontend/wiki/mitt.client).
+The `useEventBus` composable provides a layer of abstraction on top of the [`mitt.client` plugin](https://github.com/visitscotland/visitscotland-dot-com-frontend/wiki/mitt.client).
 
 ## Advantages
 
@@ -8,34 +8,36 @@ According to copilot…
 
 Instead of writing:
 ```ts
-const { $emitter } = useNuxtApp();
+const { $eventBus } = useNuxtApp();
 ```
-every time you need the event bus, you simply call:
+every time you need the event bus, we call:
 ```ts
-const emitter = useEmitter();
+const eventBus = useEventBus();
 ```
 This keeps components and composables tidy and reduces boilerplate.
 
 ### 2. Centralized access to the global event bus
 
-`useEmitter()` gives you a single, consistent way to access the shared mitt instance across your entire app.
+`useEventBus()` gives you a single, consistent way to access the shared mitt instance across your entire app.
 This avoids repeating logic and ensures every part of the app uses the same event bus.
+
+(NB - we draw a distinction here between the app at the product level and a separate event bus used internally by components from the UI library)
 
 ### 3. Easier refactoring and maintenance
 
-If you ever change how the emitter is provided (e.g., namespacing, logging, wrapping, or replacing mitt), you only update the composable — not every component that uses it.
+If we ever change how the emitter is provided (e.g., namespacing, logging, wrapping, or replacing mitt), you only update the composable — not every component that uses it.
 
 ### 4. Works naturally with Nuxt’s auto‑imports
 
 Nuxt automatically imports composables from /composables, so you can use:
 ```ts
-const emitter = useEmitter();
+const eventBus = useEventBus();
 ```
-without any import statements, keeping your codebase clean and consistent.
+without any import statements, keeping the codebase clean and consistent.
 
 ### 5. Encourages a clear event‑driven architecture
 
-By giving developers a simple, explicit API for emitting and listening, useEmitter() helps reinforce a predictable pattern for cross‑component communication.
+By giving developers a simple, explicit API for emitting and listening, `useEventBus()` helps reinforce a predictable pattern for cross‑component communication.
 
 This reduces coupling and makes event usage easier to document and reason about.
 
@@ -46,10 +48,10 @@ I asked copilot for a likely real-world scenario in which a single update in the
 Imagine your app has grown, and you now have 20+ components emitting events through the global event bus:
 
 ```ts
-const { $emitter } = useNuxtApp();
-$emitter.emit('item-saved', payload);
-$emitter.emit('user-logged-in', user);
-$emitter.emit('cart-updated', cart);
+const { $eventBus } = useNuxtApp();
+$eventBus.emit('item-saved', payload);
+$eventBus.emit('user-logged-in', user);
+$eventBus.emit('cart-updated', cart);
 ```
 
 Everything works — but then a new requirement arrives:
@@ -60,7 +62,7 @@ Or:
 
 “We need to namespace all events to avoid collisions with a third‑party module.”
 
-Without a composable, you now have to update every single component that uses $emitter:
+Without a composable, you now have to update every single component that uses `$eventBus`:
 
 - wrap the emitter
 - rename events
@@ -70,28 +72,28 @@ Without a composable, you now have to update every single component that uses $e
 
 That’s a tedious, error‑prone refactor.
 
-### How useEmitter prevents that pain
+### How useEventBus prevents that pain
 
 If all components use:
 
 ```ts
-const emitter = useEmitter();
-emitter.emit('item-saved', payload);
+const eventBus = useEventBus ();
+eventBus.emit('item-saved', payload);
 ```
 
-…then you only update one file: `/composables/useEmitter.ts`
+…then you only update one file: `/composables/useEventBus.ts`
 
 ```ts
-export function useEmitter() {
-  const { $emitter } = useNuxtApp();
+export function useEventBus() {
+  const { $eventBus } = useNuxtApp();
 
   return {
     emit(event, payload) {
       console.debug(`[event] ${event}`, payload);   // new logging
       $emitter.emit(`app:${event}`, payload);       // new namespacing
     },
-    on: $emitter.on,
-    off: $emitter.off
+    on: $eventBus.on,
+    off: $eventBus.off
   };
 }
 ```
@@ -116,4 +118,4 @@ As your app evolves, you often need to:
 - migrate from mitt to another event system
 - wrap events with metadata (timestamps, user IDs, etc.)
 
-With `useEmitter`, all of that happens in one place, not dozens.
+With `useEventBus`, all of that happens in one place, not dozens.
